@@ -306,7 +306,7 @@
     .foot .credit .kofi { color:#d9925a; text-decoration:none; }
     .foot .credit .kofi:hover { color:#ffa04a; text-decoration:underline; }
     .foot .credit .sep { opacity:.5; }
-    .btn.sm { padding:3px 9px; font-size:11px; margin-left:10px; vertical-align:1px; letter-spacing:.04em; }
+    #installBtn { padding:3px 9px; font-size:11px; margin-left:10px; vertical-align:1px; letter-spacing:.04em; }      /* the Install button only: this used to be .btn.sm, which pushed every small button 10px right */
     #installBtn { display:none; }
     #installBtn.show { display:inline-block; }
     .notice { display:none; align-items:center; gap:12px; max-width:1200px; margin:0 auto 14px; background:#211d17; border:1px solid #4a3f2c; border-radius:8px; padding:10px 14px; font-size:13px; color:var(--cream); }
@@ -876,7 +876,7 @@ a.homelogo { display:inline-flex; line-height:0; } a.homelogo:hover { opacity:.8
       <p>Works in Chrome and Edge. Safari and Firefox don't support Web MIDI, so they can't connect to a synth.</p>
       <div class="footrow">
       <p>Unofficial tool, not affiliated with or endorsed by Sequential. Prophet is a trademark of Sequential, LLC. Controller numbers come from Sequential's published Prophet-5 MIDI Implementation.</p>
-      <p class="credit"><a class="kofi" href="https://ko-fi.com/optfx">Support OPT-FX on Ko-fi</a><span class="sep">·</span><a class="kofi home" href="https://opt-fx.com/" target="_blank" rel="noopener" title="All the OPT-FX apps">More apps at opt-fx.com</a><span class="sep">·</span>Made by OPT <span class="ver" title="Build 29">v2.0</span>
+      <p class="credit"><a class="kofi" href="https://ko-fi.com/optfx">Support OPT-FX on Ko-fi</a><span class="sep">·</span><a class="kofi home" href="https://opt-fx.com/" target="_blank" rel="noopener" title="All the OPT-FX apps">More apps at opt-fx.com</a><span class="sep">·</span>Made by OPT <span class="ver" title="Build 30">v2.0</span>
         <a class="homelogo" href="https://opt-fx.com/" target="_blank" rel="noopener" title="OPT-FX home" aria-label="OPT-FX home"><svg viewBox="0 0 400 400" role="img" aria-label="OPT logo: a striped sun">
           <defs><mask id="sunmask"><rect width="400" height="400" fill="#fff"/><rect y="224" width="400" height="8"/><rect y="262" width="400" height="13"/><rect y="302" width="400" height="18"/><rect y="344" width="400" height="24"/></mask></defs>
           <circle cx="200" cy="200" r="196" fill="#FF8A1F" mask="url(#sunmask)"/>
