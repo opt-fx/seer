@@ -879,7 +879,7 @@ svg.dice.roll{animation:dieroll .3s ease-out}
       <p>Works in Chrome and Edge. Safari and Firefox don't support Web MIDI, so they can't connect to a synth.</p>
       <div class="footrow">
       <p>Unofficial tool, not affiliated with or endorsed by Sequential. Prophet is a trademark of Sequential, LLC. Controller numbers come from Sequential's published Prophet-5 MIDI Implementation.</p>
-      <p class="credit"><a class="kofi" href="https://ko-fi.com/optfx">Support OPT-FX on Ko-fi</a><span class="sep">·</span><a class="kofi home" href="https://opt-fx.com/" target="_blank" rel="noopener" title="All the OPT-FX apps">More apps at opt-fx.com</a><span class="sep">·</span>Made by OPT <span class="ver" title="Build 30">v2.0</span>
+      <p class="credit"><a class="kofi" href="https://ko-fi.com/optfx">Support OPT-FX on Ko-fi</a><span class="sep">·</span><a class="kofi home" href="https://opt-fx.com/" target="_blank" rel="noopener" title="All the OPT-FX apps">More apps at opt-fx.com</a><span class="sep">·</span>Made by OPT <span class="ver" title="Build 32">v2.0</span>
         <a class="homelogo" href="https://opt-fx.com/" target="_blank" rel="noopener" title="OPT-FX home" aria-label="OPT-FX home"><svg viewBox="0 0 400 400" role="img" aria-label="OPT logo: a striped sun">
           <defs><mask id="sunmask"><rect width="400" height="400" fill="#fff"/><rect y="224" width="400" height="8"/><rect y="262" width="400" height="13"/><rect y="302" width="400" height="18"/><rect y="344" width="400" height="24"/></mask></defs>
           <circle cx="200" cy="200" r="196" fill="#FF8A1F" mask="url(#sunmask)"/>
@@ -3384,7 +3384,7 @@ document.addEventListener("DOMContentLoaded", () => { try { showProgTag(); } cat
 </script>
 <script>
 // ---------- App: offline use, install offer, window size, one-off notices ----------
-const BUILD = '31', VERSION_LABEL = 'v2.0';
+const BUILD = '32', VERSION_LABEL = 'v2.0';
 try {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/claude\.ai$/.test(location.hostname))
     navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -3467,10 +3467,8 @@ const noticeFree = () => !noticeKind;
   try {
     const seen = localStorage.getItem('seer_build');
     const fromRev4 = !seen && window.seerFromRev4;
-    localStorage.setItem('seer_build', BUILD);
     if (!wanted && noticeFree()) {
       if (fromRev4) noticeShow('update', '<b>Rev 4 Patch Engine is now Seer.</b> Your Library and settings came with you. New: install it as an app, and a reminder to back up your Library.');
-      else if (seen && seen !== BUILD) noticeShow('update', `<b>Updated to ${VERSION_LABEL}</b> (build ${BUILD}).`);
     }
   } catch (e) {}
 
@@ -3539,6 +3537,87 @@ const noticeFree = () => !noticeKind;
 // every dice button rolls a quarter turn clockwise on any click, however quick
 document.addEventListener('click', (e) => { const s = e.target.closest?.('button')?.querySelector('svg.dice'); if (!s) return; s.classList.remove('roll'); void s.getBoundingClientRect(); s.classList.add('roll'); });
 document.addEventListener('animationend', (e) => e.target.classList?.remove('roll'), true);
+</script>
+<!-- What's new: shared snippet (tools/whatsnew-snippet.html in s950rx-working). Edit the JSON block per release. -->
+<script id="whatsnew-data" type="application/json" data-app="Seer" data-key="seer_whatsnew" data-legacy="seer_build" data-accent="#e8a33d">
+[
+  {
+    "build": 32,
+    "version": "v2.0",
+    "date": "30 Nov 2026",
+    "items": [
+      "The dice button rolls a quarter turn each time you click it, however quick."
+    ]
+  }
+]
+</script>
+<script>
+// What's new on update (shared by the OPT apps). Shows the entries newer than the build last seen, once, on the first
+// launch of a new build. Says nothing on a first install. A "What's new" link beside the version label reopens the list.
+(function () {
+  const data = document.getElementById('whatsnew-data');
+  const ver = document.querySelector('.ver');
+  if (!data || !ver) return;
+  let entries = [];
+  try { entries = JSON.parse(data.textContent).sort((a, b) => b.build - a.build); } catch (e) { return; }
+  const app = data.dataset.app || 'this app', key = data.dataset.key, legacy = data.dataset.legacy, accent = data.dataset.accent || '#d8cca6';
+  const build = Number((ver.title.match(/\d+/) || [0])[0]);
+  if (!build) return;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    .wn-link { color: inherit; opacity: .6; text-decoration: none; cursor: pointer; background: none; border: 0; font: inherit; letter-spacing: inherit; padding: 0; }
+    .wn-link:hover { opacity: 1; text-decoration: underline; }
+    dialog.wn { max-width: min(520px, calc(100vw - 32px)); max-height: min(640px, calc(100vh - 48px)); overflow: auto; padding: 22px 26px 18px; background: #1c1d20; color: #e9e6dd;
+      border: 1px solid #3b3d41; border-radius: 10px; box-shadow: 0 18px 50px rgba(0,0,0,.6); font: 13px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    dialog.wn::backdrop { background: rgba(0,0,0,.55); }
+    dialog.wn h2 { margin: 0 0 14px; font-size: 16px; font-weight: 600; color: ${accent}; letter-spacing: .02em; }
+    dialog.wn h3 { margin: 16px 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #9c9a92; }
+    dialog.wn h3 span { font-weight: 400; text-transform: none; letter-spacing: 0; margin-left: 8px; }
+    dialog.wn ul { margin: 0; padding-left: 18px; }
+    dialog.wn li { margin: 0 0 5px; }
+    dialog.wn .wn-ok { margin-top: 18px; display: block; margin-left: auto; padding: 6px 18px; background: #2d2f33; color: #e9e6dd; border: 1px solid #4a4d52; border-radius: 6px; font: inherit; cursor: pointer; }
+    dialog.wn .wn-ok:hover { border-color: ${accent}; }`;
+  document.head.append(style);
+
+  function open(list, fresh) {
+    const d = document.createElement('dialog');
+    d.className = 'wn';
+    const h = document.createElement('h2');
+    h.textContent = fresh ? `${app} has been updated` : `What's new in ${app}`;
+    d.append(h);
+    for (const e of list) {
+      const t = document.createElement('h3');
+      t.textContent = e.version || `Build ${e.build}`;
+      if (e.date) { const s = document.createElement('span'); s.textContent = e.date; t.append(s); }
+      const ul = document.createElement('ul');
+      for (const it of e.items || []) { const li = document.createElement('li'); li.textContent = it; ul.append(li); }
+      d.append(t, ul);
+    }
+    const ok = document.createElement('button');
+    ok.className = 'wn-ok'; ok.textContent = 'Got it'; ok.onclick = () => d.close();
+    d.append(ok);
+    d.addEventListener('close', () => d.remove());
+    document.body.append(d);
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+
+  const link = document.createElement('button');
+  link.type = 'button'; link.className = 'wn-link'; link.textContent = "What's new";
+  link.title = 'What changed in each release';
+  link.onclick = () => open(entries.slice(0, 8), false);
+  ver.after(link);
+
+  try {
+    let seen = Number(localStorage.getItem(key)) || Number(localStorage.getItem(legacy)) || 0;
+    localStorage.setItem(key, String(build));
+    if (legacy) localStorage.setItem(legacy, String(build));
+    if (seen && seen < build) {
+      const fresh = entries.filter((e) => e.build > seen && e.build <= build);
+      if (fresh.length) setTimeout(() => open(fresh, true), 600);
+    }
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
