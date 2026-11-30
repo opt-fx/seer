@@ -713,6 +713,9 @@
   
 /* home link (the sun logo) in the footer */
 a.homelogo { display:inline-flex; line-height:0; } a.homelogo:hover { opacity:.8; }
+@keyframes dieroll{to{transform:rotate(90deg)}}
+svg.dice.roll{animation:dieroll .3s ease-out}
+@media (prefers-reduced-motion:reduce){svg.dice.roll{animation:none}}
 </style>
 </head>
 <body>
@@ -3381,7 +3384,7 @@ document.addEventListener("DOMContentLoaded", () => { try { showProgTag(); } cat
 </script>
 <script>
 // ---------- App: offline use, install offer, window size, one-off notices ----------
-const BUILD = '29', VERSION_LABEL = 'v2.0';
+const BUILD = '31', VERSION_LABEL = 'v2.0';
 try {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/claude\.ai$/.test(location.hostname))
     navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -3533,6 +3536,9 @@ const noticeFree = () => !noticeKind;
   addEventListener('load', () => setTimeout(check, 3000));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - last > 30 * 60e3) check(); });
 })();
+// every dice button rolls a quarter turn clockwise on any click, however quick
+document.addEventListener('click', (e) => { const s = e.target.closest?.('button')?.querySelector('svg.dice'); if (!s) return; s.classList.remove('roll'); void s.getBoundingClientRect(); s.classList.add('roll'); });
+document.addEventListener('animationend', (e) => e.target.classList?.remove('roll'), true);
 </script>
 </body>
 </html>
